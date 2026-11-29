@@ -190,7 +190,7 @@
     <h1>量化研究<br><span style="color:var(--mint)">信息库</span></h1>
     <p class="hero-copy">把小红书、知乎以及聚宽等国内量化平台资料整理成可快速查询、持续追加的本地研究台。</p>
     <div class="hero-meta">
-    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-11-29</strong></span>
+    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-11-30</strong></span>
       <span class="meta-pill">来源 <strong>小红书 / 知乎 / 聚宽</strong></span>
       <span class="meta-pill">使用方式 <strong>本地打开 · 无需服务器</strong></span>
       <span class="meta-pill">精选保留 <strong id="curatedMeta">—</strong></span>
@@ -260,10 +260,24 @@
     // 平台信息追加到 ADDITIONAL_PLATFORM_DATA；页面会先按来源/标题去重，再按分类和日期排序。
     // 每日维护游标：自动任务必须按连续自然日推进，不能只依赖“前一天”。
     const DAILY_MAINTENANCE_STATE = {
-      lastRunDate: "2026-11-29",
-      lastProcessedThrough: "2026-11-28",
-      lastProcessedRange: "2026-11-27—2026-11-28",
+      lastRunDate: "2026-11-30",
+      lastProcessedThrough: "2026-11-29",
+      lastProcessedRange: "2026-11-29—2026-11-29",
       lastRunStats: {
+        "2026-11-29": {
+          searched: 73,
+          qualified: 6,
+          eliminated: 49,
+          duplicates: 3,
+          riskScreened: 15,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 13, qualified: 0, eliminated: 13, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 17, qualified: 0, eliminated: 17, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 43, qualified: 6, eliminated: 19, duplicates: 3, riskScreened: 15, linkFailed: 0, accessFailures: 0 }
+          }
+        },
         "2026-11-28": {
           searched: 45,
           qualified: 2,
@@ -3641,6 +3655,12 @@
       addPlatformRow("jq-daily-20261127-bf097656", "聚宽", "有效观点", "交易成本、市场冲击与策略容量研究", "将价差、佣金、滑点、冲击和券源成本分别记账；按资金规模阶梯复算净收益并标出成交占比，估计容量和压力期退出边界。", "B", "miniwar", ["交易成本","市场冲击","策略容量","克隆数=0"], "这是成本研究框架，未提供实证回测；容量上限要以真实成交数据、资金规模和不同流动性情景验证。", "https://www.joinquant.com/view/community/detail/bf097656c6749b48c933fb84087fac81", "2026-11-27"),
       addPlatformRow("jq-daily-20261128-5145697e", "聚宽", "策略/思路", "把手续费和滑点归零，11年多赚571个点", "固定轮动规则，分别用原佣金、滑点和最低收费以及零成本复跑，对比收益、回撤与夏普；用差额检验回测对摩擦假设的敏感度。", "B", "二月黄", ["附聚宽回测","成本敏感性","佣金","滑点","克隆数=80"], "零成本组仅作诊断，不是可实现绩效；资产池需按当时可选标的重建，费用应逐项变动并验证成交与冲击。", "https://www.joinquant.com/view/community/detail/5145697e352e323226bccdf109e42cb0", "2026-11-28"),
       addPlatformRow("jq-daily-20261128-79d0d100", "聚宽", "策略回测代码", "年化20%的高股息低换手双因子轮动策略", "把股息率降序名次与过去60日平均换手率升序名次相加，按申万一级行业限一股，季末计算信号、季初开盘换仓，对比持有3只和5只。", "B", "cchh1522", ["附聚宽回测","股息率","低换手","行业分散","克隆数=21"], "仅为作者回测；应核对公告及行业分类的生效时点、红利口径、上退市范围与集中持仓风险。", "https://www.joinquant.com/view/community/detail/79d0d100ee3ad5ad150cc0010d5cba9f", "2026-11-28"),
+      addPlatformRow("jq-daily-20261129-807e593c", "聚宽", "策略回测代码", "连板+一进二策略改进升级版V2——年化113%", "复盘双子策略的调度和下单修复：统一订单接口，在初始化时建立共享交易日志，并按股数下单；作者给出语法检查、调度覆盖及子策略隔离检查。", "B", "孤行傲狼", ["附聚宽回测","调度","状态初始化","订单接口","克隆数=46"], "这是既有策略的工程修订；作者自述的检查不等同于独立复跑，仍需验证竞价、委托回报与仓位归属。", "https://www.joinquant.com/view/community/detail/807e593c972488d7820250807444694c", "2026-11-29"),
+      addPlatformRow("jq-daily-20261129-c4e714c4", "聚宽", "策略回测代码", "双均线战法", "用当前和上一根行情的均线相对位置判断真正的上穿或下穿，避免把持续多头状态当作反复买入信号；帖子给出窗口、股票池和费用设定。", "B", "Titinazi", ["附聚宽回测","均线交叉","边沿触发","重复订单","克隆数=7"], "示例仓位集中，震荡下容易频繁换向；应比较信号与实际成交日期、成本和不同市场区间。", "https://www.joinquant.com/view/community/detail/c4e714c453f9b752c2818a976bcf6356", "2026-11-29"),
+      addPlatformRow("jq-daily-20261129-d93eafb8", "聚宽", "策略回测代码", "版本优势", "将买卖集中到同一执行流程，先处理非目标仓位，再按可转出现金约束新订单；版本说明还把成交量过滤方向与滑点参数单独列出。", "B", "杭州量化投资", ["附聚宽回测","可用资金","订单顺序","滑点","克隆数=0"], "不要把可转出现金直接视为所有场景的可交易现金；需按账户和品种验证结算、异步成交以及部分成交。", "https://www.joinquant.com/view/community/detail/d93eafb8666ba79a8103b3a89ab41d5c", "2026-11-29"),
+      addPlatformRow("jq-daily-20261129-e1a7c614", "聚宽", "有效观点", "用聚宽数据复盘涨停梯队：三个接口就够了", "用日线高价、收盘价和板块涨停规则识别封板与开板，用连续封板天数构建梯队，再合并盘后龙虎榜作交叉核对。", "B", "雪1", ["聚宽数据","涨停价","连板统计","数据复核","克隆数=0"], "示例代码只展示主要步骤；实际应取平台涨停价字段、按历史板别和停牌状态处理，炸板率须用实际触板统计，不能从跌停家数推断。", "https://www.joinquant.com/view/community/detail/e1a7c61431eb4fc69b7292c6d482fb9e", "2026-11-29"),
+      addPlatformRow("jq-daily-20261129-b9b53cb3", "聚宽", "策略回测代码", "ETF周频回测：如何核对信号与成交", "教学回测给出每周首个交易日开盘执行的20日均线规则，并用同一日的信号日志、委托返回、模拟成交和盘后持仓逐项对账，另举无成交的反例。", "B", "攒钱买房", ["附聚宽回测","信号时点","订单对账","周频","克隆数=1"], "半年样例只用于验证运行轨迹；委托有回报不代表成交，开盘成交可行性仍需更细的成交数据核验。", "https://www.joinquant.com/view/community/detail/b9b53cb3ea95715c02fb512264e5e730", "2026-11-29"),
+      addPlatformRow("jq-daily-20261129-7a73c2a5", "聚宽", "策略回测代码", "概念板块选股", "先用流通市值和总市值缩小候选池，再给股票分配未占用的概念标签；每周等权调仓，并区分开板卖出后可补仓与止损后当周不补仓。", "B", "yq667888", ["附聚宽回测","概念分散","小市值","周度调仓","克隆数=15"], "概念标签接收顺序会改变分散结果，应使用历史时点归属并验证多标签暴露、成交约束及季节性规则。", "https://www.joinquant.com/view/community/detail/7a73c2a5a9c8d7b66687a27bb6e97b83", "2026-11-29"),
        // 聚宽新增策略条目保留在此数组，后续每日增量追加到 ADDITIONAL_PLATFORM_DATA。
        ];
 
