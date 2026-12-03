@@ -190,7 +190,7 @@
     <h1>量化研究<br><span style="color:var(--mint)">信息库</span></h1>
     <p class="hero-copy">把小红书、知乎以及聚宽等国内量化平台资料整理成可快速查询、持续追加的本地研究台。</p>
     <div class="hero-meta">
-    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-03</strong></span>
+    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-04</strong></span>
       <span class="meta-pill">来源 <strong>小红书 / 知乎 / 聚宽</strong></span>
       <span class="meta-pill">使用方式 <strong>本地打开 · 无需服务器</strong></span>
       <span class="meta-pill">精选保留 <strong id="curatedMeta">—</strong></span>
@@ -260,10 +260,24 @@
     // 平台信息追加到 ADDITIONAL_PLATFORM_DATA；页面会先按来源/标题去重，再按分类和日期排序。
     // 每日维护游标：自动任务必须按连续自然日推进，不能只依赖“前一天”。
     const DAILY_MAINTENANCE_STATE = {
-      lastRunDate: "2026-12-03",
-      lastProcessedThrough: "2026-12-02",
-      lastProcessedRange: "2026-12-02—2026-12-02",
+      lastRunDate: "2026-12-04",
+      lastProcessedThrough: "2026-12-03",
+      lastProcessedRange: "2026-12-03—2026-12-03",
       lastRunStats: {
+        "2026-12-03": {
+          searched: 81,
+          qualified: 3,
+          eliminated: 63,
+          duplicates: 2,
+          riskScreened: 13,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 13, qualified: 0, eliminated: 13, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 22, qualified: 0, eliminated: 22, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 46, qualified: 3, eliminated: 28, duplicates: 2, riskScreened: 13, linkFailed: 0, accessFailures: 0 }
+          }
+        },
         "2026-12-02": {
           searched: 84,
           qualified: 6,
@@ -3721,6 +3735,9 @@
       addPlatformRow("jq-daily-20261202-b1bb83b6", "聚宽", "有效观点", "另类数据的特征化路径与信息时点治理", "为原始记录分别保留事件、抓取、入库和首次交付时刻，回测按首次实际可得时刻读取当时版本；同时标识供应商补录、规则变更和未覆盖主体。文本特征保留从去重、实体映射到聚合的版本链。", "B", "爆米花CQ", ["另类数据","信息时点","供应商补录","覆盖偏差","数据版本","克隆数=0","低克隆"], "方法属于数据治理，不是收益证据；落地前要复核历史交付证明、标签生效时间、覆盖率跳变和数据授权。", "https://www.joinquant.com/view/community/detail/b1bb83b6d9886535fdbe6ddfd70499e4", "2026-12-02"),
       addPlatformRow("jq-daily-20261202-9cd179b7", "聚宽", "有效观点", "风险模型中的因子分解与暴露控制", "用共同因子协方差与资产特质风险拆解组合方差，通过行业内残差相关性查漏项；将事前预测波动和因子贡献逐项对照实现值，并区分因子遗漏、执行不达标与普通残差三个来源。", "B", "爆米花CQ", ["组合风险","暴露约束","残差相关","事后归因","压力测试","克隆数=0","低克隆"], "只有方法框架，无绩效实证。压力阶段应另外加入高相关和流动性紧缩情景，不能把模型估计当作损失上限。", "https://www.joinquant.com/view/community/detail/9cd179b72391d1b5e75bfe84023311c1", "2026-12-02"),
       addPlatformRow("jq-daily-20261202-ce533ce6", "聚宽", "有效观点", "除息日现金分红对账：用相同策略比对模拟与回测", "在相同代码、起始资金和分钟频率下对齐模拟与回测，逐日核对现金、成交、持仓均价；在三个除息日将现金变动和持仓成本变动分别对照持股数及每股派息，定位疑似重复入账。", "B", "Attention", ["除息日","模拟对账","现金流水","公司行为","克隆数=0","低克隆"], "仅为作者报告的异常，平台未确认原因。复查时区分除息、实际派付和税费到账口径，不可把模拟账面差额当作绩效。", "https://www.joinquant.com/view/community/detail/ce533ce63bc4bcb23e484c57d77e7248", "2026-12-02"),
+      addPlatformRow("jq-daily-20261203-9348f04b", "聚宽", "策略回测代码", "复现 Schur 互补配置的 A 股 ETF 策略移植", "在18只ETF上用250日收益估计协方差，再按相关性聚类和递归二分，用Schur补调节两组协方差与分配权重。实现给出与层次风险平价、最小方差相连的端点校验，并另设动量倾斜层。", "B", "亘伊心", ["附聚宽回测","ETF配置","Schur补","层次风险平价","端点校验","克隆数=8","低克隆"], "聚宽移植增加只做多、整手和动量约束，并非复现原论文实盘绩效。复核时先关闭动量层，再核对矩阵正定性、基准口径和调仓成交。", "https://www.joinquant.com/view/community/detail/9348f04be9e398dccf7cb7b60de064ca", "2026-12-03"),
+      addPlatformRow("jq-daily-20261203-ee620345", "聚宽", "策略/思路", "小市值变体：市值为尺", "把纯小市值排序写成市值倒数，再将基本面指标的横截面分位加偏移量作为分子，用市值幂次控制规模偏好；先按同行业或可比较市值带划分股票，再统一比较，避免分母压过质量信号。", "B", "youngyunxing", ["附聚宽回测","小市值","横截面分位","组内比较","因子暴露","克隆数=8","低克隆"], "结构示例不是绩效证明。应与同池纯小市值和单基本面基线对照，记录净规模暴露、财报披露时点、换手和容量。", "https://www.joinquant.com/view/community/detail/ee620345f25c4e77074f53547aad146e", "2026-12-03"),
+      addPlatformRow("jq-daily-20261203-f5e549a7", "聚宽", "有效观点", "A股全量市场行情数据：工欲善其事，必先利其器", "将逐股分钟行情按年月重排为Parquet，保留未复权原值及逐行复权因子；用分区清单记录行数、校验和与坏源成员，检查主键、模式一致性和源值抽样。DuckDB按日期、证券和列裁剪读取。", "B", "whalelang", ["行情工程","Parquet","复权口径","数据清单","完整性检查","克隆数=0","低克隆"], "帖子描述的是冻结数据的组织方式，公开仓库不提供数据本体；历史截止日、损坏文件覆盖和复权时点需独立核对，校验和不能替代数据正确性验证。", "https://www.joinquant.com/view/community/detail/f5e549a7dc84ad0466f961decb344d4e", "2026-12-03"),
        // 聚宽新增策略条目保留在此数组，后续每日增量追加到 ADDITIONAL_PLATFORM_DATA。
        ];
 
