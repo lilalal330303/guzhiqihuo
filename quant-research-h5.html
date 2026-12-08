@@ -190,7 +190,7 @@
     <h1>量化研究<br><span style="color:var(--mint)">信息库</span></h1>
     <p class="hero-copy">把小红书、知乎以及聚宽等国内量化平台资料整理成可快速查询、持续追加的本地研究台。</p>
     <div class="hero-meta">
-    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-07</strong></span>
+    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-09</strong></span>
       <span class="meta-pill">来源 <strong>小红书 / 知乎 / 聚宽</strong></span>
       <span class="meta-pill">使用方式 <strong>本地打开 · 无需服务器</strong></span>
       <span class="meta-pill">精选保留 <strong id="curatedMeta">—</strong></span>
@@ -260,10 +260,38 @@
     // 平台信息追加到 ADDITIONAL_PLATFORM_DATA；页面会先按来源/标题去重，再按分类和日期排序。
     // 每日维护游标：自动任务必须按连续自然日推进，不能只依赖“前一天”。
     const DAILY_MAINTENANCE_STATE = {
-      lastRunDate: "2026-12-07",
-      lastProcessedThrough: "2026-12-06",
-      lastProcessedRange: "2026-12-04—2026-12-06",
+      lastRunDate: "2026-12-09",
+      lastProcessedThrough: "2026-12-08",
+      lastProcessedRange: "2026-12-07—2026-12-08",
       lastRunStats: {
+        "2026-12-08": {
+          searched: 84,
+          qualified: 5,
+          eliminated: 59,
+          duplicates: 3,
+          riskScreened: 17,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 4, qualified: 0, eliminated: 4, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 8, qualified: 0, eliminated: 8, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 72, qualified: 5, eliminated: 47, duplicates: 3, riskScreened: 17, linkFailed: 0, accessFailures: 0 }
+          }
+        },
+        "2026-12-07": {
+          searched: 83,
+          qualified: 5,
+          eliminated: 51,
+          duplicates: 2,
+          riskScreened: 25,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 7, qualified: 0, eliminated: 7, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 12, qualified: 0, eliminated: 12, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 64, qualified: 5, eliminated: 32, duplicates: 2, riskScreened: 25, linkFailed: 0, accessFailures: 0 }
+          }
+        },
         "2026-12-06": {
           searched: 63,
           qualified: 4,
@@ -3793,6 +3821,16 @@
       addPlatformRow("jq-daily-20261206-a9cc49e7", "聚宽", "策略/思路", "ETF轮动负向对照：动量排名变化不是动量水平", "固定20日窗口和双周调仓，对照买动量最强、买排名提升最快、在前三名中挑提升最快三种方法。两种变化率方法在文中都增加交易并降低夏普。", "B", "二月黄", ["附聚宽回测","动量排名","换手","负向对照","克隆数=71"], "排名变化对池子增减、平局与单日跳涨敏感；需一致处理新增标的、费用和各组历史可交易资产。", "https://www.joinquant.com/view/community/detail/a9cc49e73a63800c5a13bd55a5be7638", "2026-12-06"),
       addPlatformRow("jq-daily-20261206-0078aa63", "聚宽", "策略/思路", "动量确认期：比较连续两期、三期榜首的入场代价", "在同一跨资产ETF基线上，比对即时买榜首与必须连续两期或三期第一的入场规则，等待期间持债，并比较回撤、夏普、交易次数与市场暴露。", "B", "二月黄", ["附聚宽回测","入场确认","持债等待","负向对照","克隆数=71"], "回撤下降伴随风险资产暴露减少，不等于择时能力上升；应核对持债比率、空窗计数和独立区间表现。", "https://www.joinquant.com/view/community/detail/0078aa63baabe97020a8a55c6c7f5348", "2026-12-06"),
       addPlatformRow("jq-daily-20261206-1ffcc7be", "聚宽", "策略回测代码", "创红比定投：滚动分位切换与入金口径", "用创业板ETF和红利低波ETF复权价格的对数比值做90日滚动分位；低分位时用创业板自身长窗口价格分位二次确认，高分位切回红利，并按周入金。", "B", "xstudent", ["附聚宽回测","ETF定投","相对价格","滚动分位","克隆数=2"], "复验时需对齐复权时间、窗口预热和现金流；定投收益应区分资金加权与时间加权，不能直接用净资产增长比较。", "https://www.joinquant.com/view/community/detail/1ffcc7beecb9cd6aa248789fa034e1d6", "2026-12-06"),
+      addPlatformRow("jq-daily-20261207-17342ec8", "聚宽", "策略回测代码", "用ETF相关性选择资产并按季度恢复目标权重", "以场内ETF代表股票、商品、国债及现金，用复权收盘价比较相关性，再用宽基、黄金和豆粕构造固定权重季度再平衡对照。", "B", "google30", ["附聚宽回测","资产相关性","季度再平衡","克隆数=7"], "相关性在压力时期会变化；资产和权重应在实测前固定，复验需统一样本区间、成本及成交口径。", "https://www.joinquant.com/view/community/detail/17342ec8e6f14568685f9b3f9bf7c2b6", "2026-12-07"),
+      addPlatformRow("jq-daily-20261207-52d43c7c", "聚宽", "策略/思路", "ETF轮动中限制同一标的卖出后立即买回", "在同一双周轮动设定下，比较不限制回补、卖出后冻结两期和冻结四期。四期版本在文中样本漏掉部分回补机会，回撤更深。", "B", "二月黄", ["附聚宽回测","冷却期","回补归因","克隆数=92"], "先统计真正触发的回补次数；同一组合和样本的结果不支持把冷却长度直接作为交易参数。", "https://www.joinquant.com/view/community/detail/52d43c7ca6647dc79a2b00bfee4b44d2", "2026-12-07"),
+      addPlatformRow("jq-daily-20261207-5ac0625e", "聚宽", "有效观点", "用随机同日入场对照拆解追三板回测", "在同一策略上分别切换一字板可成交假设和交易成本，并用同日同数量的随机选股作对照；进一步按连板数和跳空幅度分桶。", "B", "樱桃丸子起飞", ["负向对照","涨停成交","分桶分析","克隆数=0"], "原信号在文中历史样本即使不扣费用也未改善为正；不能把随机五次试验当作显著性检验，可补多次随机种子和匹配敞口。", "https://www.joinquant.com/view/community/detail/5ac0625e0d7fc0b71ecfb55f571eae5d", "2026-12-07"),
+      addPlatformRow("jq-daily-20261207-fe401618", "聚宽", "策略回测代码", "中证500趋势突破：按重叠交易区间核查回测起点差异", "用时点成分股与均线、前20日高点筛选突破，按动量、振幅和量能评分；个股评分决定对象，市场广度和过热程度决定新仓上限。", "B", "dingdo", ["附聚宽回测","时点成分股","市场广度","起点敏感性","克隆数=18"], "单标的、固定持有期和退出后的等待会产生路径依赖；比较起点时应逐笔对齐重叠区间及闲置资金配置。", "https://www.joinquant.com/view/community/detail/fe401618056c5ee029a1cfc45e6ce4d4", "2026-12-07"),
+      addPlatformRow("jq-daily-20261207-cc311ec7", "聚宽", "策略回测代码", "沪深300四因子月度选股：行业内打分与公告日期对齐", "以月末成分股为样本，将盈利收益率、滚动ROE、跳过最近一个月的动量和低波指标稳健去极值并做行业内标准化，次月等权配置排名前十分之一。", "B", "每日策略分享", ["附聚宽回测","行业内标准化","财报公告日","月度调仓","克隆数=2"], "财务数据按公告日对齐；文中模拟资金规模与固定滑点假设不能证明可实现容量，需复核基准、成交和费用。", "https://www.joinquant.com/view/community/detail/cc311ec71661ce4431f2459f099c37ee", "2026-12-07"),
+      addPlatformRow("jq-daily-20261208-4a559784", "聚宽", "策略/思路", "ETF轮动：按持仓与新榜首的相关性检验换仓价值", "保持单持仓轮动基线不变，按候选与旧持仓的60日收益相关系数设置两档免换仓阈值，并比较被阻止的换仓、回撤与夏普。", "B", "二月黄", ["附聚宽回测","相关性过滤","换仓归因","负向对照","克隆数=92"], "文中样本减少几笔交易但未改善回撤；共振不代表持有期间可互换，宜逐笔归因并复核成本。", "https://www.joinquant.com/view/community/detail/4a559784367016215295239f812d4198", "2026-12-08"),
+      addPlatformRow("jq-daily-20261208-5493920f", "聚宽", "策略/思路", "用同期国债ETF收益作轮动入场对照门槛", "在同一20日动量与持债备选设定下，对照零门槛、国债ETF同期收益以及额外提高门槛的两档，衡量对入场和风控表现的影响。", "B", "二月黄", ["附聚宽回测","机会成本","国债ETF","门槛对照","克隆数=92"], "国债ETF不等同现金或无风险资产；门槛较高未必更好，需检验利率阶段、复权口径和留出区间。", "https://www.joinquant.com/view/community/detail/5493920f4ef08c7e454ab407c022a582", "2026-12-08"),
+      addPlatformRow("jq-daily-20261208-9f380627", "聚宽", "策略回测代码", "商品期货：趋势方向和平均展期收益同向确认", "以EMA12/26判别趋势，过去12周平均展期收益确认期限结构，次日早间执行；品种冲突时优先较低Amihud值，并按ATR止损距离定仓。", "B", "free切", ["附聚宽回测","期货期限结构","Amihud","ATR仓位","克隆数=3"], "作者披露盈亏比较低且水下时间长；复验需重建逐日可见合约和展期口径，纳入换月成本、保证金及限价成交。", "https://www.joinquant.com/view/community/detail/9f3806279cbbcc05ecc9a63c20a8b8f5", "2026-12-08"),
+      addPlatformRow("jq-daily-20261208-6a74d3db", "聚宽", "策略回测代码", "沪深300周频风格选股：区分风格暴露与历史实现收益", "以已知的历史成分和前一周可见风格暴露为输入，结合此前风格收益做截面打分，并单独记录调仓、止损委托与实际持仓。", "B", "每日策略分享", ["附聚宽回测","风格因子","周频截面","独立起算","克隆数=3"], "文中独立起算的2026年区间转亏且回撤扩大；不能用与其重叠的短期盈利区间抵消，复验要检验仓位和共同暴露。", "https://www.joinquant.com/view/community/detail/6a74d3db5461a83e2dec10ff7a52af4b", "2026-12-08"),
+      addPlatformRow("jq-daily-20261208-26c17da3", "聚宽", "有效观点", "用条件分位数回归构建分钟成交量因子", "按单股单日均量归一化分钟成交量，用条件20%和80%分位数作参照构造残差，再评估残差相关性、分层收益和分年Rank IC。", "B", "data222", ["分位数回归","成交量因子","收盘生成","克隆数=0"], "信号需待当日收盘才可获得；滞后变量使每个完整日仅239个有效分钟，需处理重叠持有期和真实换手费用。", "https://www.joinquant.com/view/community/detail/26c17da35df078f04d21bd6229f66785", "2026-12-08"),
        // 聚宽新增策略条目保留在此数组，后续每日增量追加到 ADDITIONAL_PLATFORM_DATA。
        ];
 
