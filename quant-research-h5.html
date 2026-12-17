@@ -190,7 +190,7 @@
     <h1>量化研究<br><span style="color:var(--mint)">信息库</span></h1>
     <p class="hero-copy">把小红书、知乎以及聚宽等国内量化平台资料整理成可快速查询、持续追加的本地研究台。</p>
     <div class="hero-meta">
-    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-17</strong></span>
+    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-18</strong></span>
       <span class="meta-pill">来源 <strong>小红书 / 知乎 / 聚宽</strong></span>
       <span class="meta-pill">使用方式 <strong>本地打开 · 无需服务器</strong></span>
       <span class="meta-pill">精选保留 <strong id="curatedMeta">—</strong></span>
@@ -260,10 +260,24 @@
     // 平台信息追加到 ADDITIONAL_PLATFORM_DATA；页面会先按来源/标题去重，再按分类和日期排序。
     // 每日维护游标：自动任务必须按连续自然日推进，不能只依赖“前一天”。
     const DAILY_MAINTENANCE_STATE = {
-      lastRunDate: "2026-12-17",
-      lastProcessedThrough: "2026-12-16",
-      lastProcessedRange: "2026-12-15—2026-12-16",
+      lastRunDate: "2026-12-18",
+      lastProcessedThrough: "2026-12-17",
+      lastProcessedRange: "2026-12-17—2026-12-17",
       lastRunStats: {
+        "2026-12-17": {
+          searched: 74,
+          qualified: 6,
+          eliminated: 54,
+          duplicates: 1,
+          riskScreened: 13,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 6, qualified: 0, eliminated: 6, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 13, qualified: 0, eliminated: 13, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 55, qualified: 6, eliminated: 35, duplicates: 1, riskScreened: 13, linkFailed: 0, accessFailures: 0 }
+          }
+        },
         "2026-12-16": {
           searched: 70,
           qualified: 4,
@@ -3977,6 +3991,12 @@
       addPlatformRow("jq-daily-20261216-2378f848", "聚宽", "有效观点", "聚宽估值查询：在数据库内按等权市盈率排序", "帖子和评论给出对正市盈率取倒数的聚合写法：同一日期按指定股票池计算数量除以倒数之和，并复用 SQLAlchemy 聚合表达式在查询端排序。", "B", "didididido", ["有效观点","SQLAlchemy","调和平均","估值口径","查询排序","克隆数=0"], "查询应按实际分析粒度分组，避免混选未分组的股票代码；排除非正市盈率会改变样本，需与总市值除以总利润的口径区分。", "https://www.joinquant.com/view/community/detail/2378f848e4280d2c3a26d87b6b66f69f", "2026-12-16"),
       addPlatformRow("jq-daily-20261216-c74e64d7", "聚宽", "有效观点", "早盘行情校验：不要把虚拟撮合价当日开盘价", "使用行情自带时间戳判断连续竞价时段，确认快照属于当日且 open 与昨收为有效正数，再计算跳空幅度；作者对照两只股票的快照和分钟柱，演示数据入口的检查。", "B", "Walter_量化老白", ["有效观点","集合竞价","开盘价","时间戳","数据校验","克隆数=0"], "分钟柱的起止标签与不同数据源含义可能不同；用自己的行情数据验证停牌、迟到快照和首柱边界，勿假设可按开盘价成交。", "https://www.joinquant.com/view/community/detail/c74e64d799b9ea88a08c64a07c7d0223", "2026-12-16"),
       addPlatformRow("jq-daily-20261216-dc286ff2", "聚宽", "策略/思路", "概念板块强度：五项截面分位与连续合格日平滑", "先按成分数、涨停家数和成交额筛选板块，再将涨停数、涨停占比、连板梯队、净流入率、板块涨幅做当日截面排名和加权，连续合格日应用 EMA(2) 并输出最近数日排名。", "B", "zhou trading", ["策略/思路","概念板块","截面排序","EMA","批量数据","克隆数=0"], "这是观察报表，不是经验证的回测；复用时核对概念成员的历史时点、重叠成分、资金指标口径及门槛变化。", "https://www.joinquant.com/view/community/detail/dc286ff234f2ab3e54dcd5f82e28ae6e", "2026-12-16"),
+      addPlatformRow("jq-daily-20261217-a509ad45", "聚宽", "有效观点", "用公告日期建立上市公司立案事件表", "将立案对象限定为上市公司本身，公司与实控人同时被调查时保留，只有个人或子公司被调查时另列；按证券代码去重并检查主体，分别记录公告日与立案决定日。", "B", "东哥", ["有效观点","公告事件","点时数据","小微盘风险","数据清洗","克隆数=0"], "帖子中的清单为作者整理，不能当作已复核的数据集；复用前逐项核验原公告和公开时间，不应用早于披露的决定日触发信号。", "https://www.joinquant.com/view/community/detail/a509ad457685affd1744b9c9cc65a45d", "2026-12-17"),
+      addPlatformRow("jq-daily-20261217-b0e2c95f", "聚宽", "有效观点", "先核对可用资金，再发出开盘换仓买单", "将卖出成交与资金可用视作两个状态；买入前读取账户可用资金，不足则延至下个调度点或保留现金缓冲。不要把某次观察到的回笼秒数当作固定等待时间。", "B", "a8K3fM7q", ["有效观点","可用资金","订单回报","开盘换仓","执行时序","克隆数=0"], "不同柜台和模拟环境的回报延迟不同；重试应防止重复下单，并重新核对价格、剩余订单与手续费。", "https://www.joinquant.com/view/community/detail/b0e2c95fae3e8b2a51d406b510a57f2e", "2026-12-17"),
+      addPlatformRow("jq-daily-20261217-4e4ff1bd", "聚宽", "有效观点", "国内期货趋势跟踪：拆开换月收益与板块风险分配", "以过去 52 周收益方向给出信号，用波动率缩放仓位；将拼接价格与同一合约的真实收益口径对照，再分别比较品种等权和板块平衡风险、早期与后期样本。", "B", "data222", ["有效观点","商品期货","时序动量","换月","风险预算","克隆数=0"], "样本缺部分交易所品种，且未模拟整手、保证金、涨跌停与冲击成本；换月对照说明口径敏感，不能直接当作实盘收益。", "https://www.joinquant.com/view/community/detail/4e4ff1bdb36608bade27b6c1825e9b46", "2026-12-17"),
+      addPlatformRow("jq-daily-20261217-c87b555c", "聚宽", "有效观点", "指数编制规则变更后如何处理历史统计断点", "把新规则生效日标成统计断点，波动率、估值分位和参数估计分前后区间处理。确需长历史时，按新规则和各历史时点可获得的成分及权重另建研究序列。", "B", "火狐zy", ["有效观点","指数编制","数据断点","历史成分","口径一致性","克隆数=0"], "短样本估计噪声会升高；用替代序列衔接收益也不等于估值可比，需先核对指数公司的规则与生效日。", "https://www.joinquant.com/view/community/detail/c87b555ccba39174c7eec116de511adb", "2026-12-17"),
+      addPlatformRow("jq-daily-20261217-303deca8", "聚宽", "策略回测代码", "低估值红利质量：分红、盈利与现金流联合筛选", "对主板候选先用 PB、PE、ROE、利润增长及经营现金流做过滤；用三年现金分红合计除以当前市值，再与低 PB、小市值排名加权，并要求交易流动性。附聚宽回测入口。", "B", "很纠结", ["策略回测代码","红利因子","价值质量","分红口径","附聚宽回测","克隆数=14"], "作者披露样本仅一年、13 笔交易；需独立核对财报与分红公告时点、行业集中、成交成本和不同市场阶段。", "https://www.joinquant.com/view/community/detail/303deca8b2a7f91ea2379f02763afa1a", "2026-12-17"),
+      addPlatformRow("jq-daily-20261217-c72895ba", "聚宽", "策略回测代码", "沪深300分钟形态研究：训练、验证与十日收益检验", "帖子整理对分钟量价提取波动、频域和曲线形状特征的做法，将训练、验证与分组检验分开；用十日收益秩相关、行业和市值中性分组及费用假设评估。另附聚宽策略示例。", "B", "每日策略分享", ["策略回测代码","分钟量价","秩相关","样本切分","附聚宽回测","克隆数=1"], "不要将研报因子结果视为附件策略表现；需核对分钟线缺口、标签重叠、模拟可成交性与成本。", "https://www.joinquant.com/view/community/detail/c72895ba811907d96c9350ee5419b3ff", "2026-12-17"),
        // 聚宽新增策略条目保留在此数组，后续每日增量追加到 ADDITIONAL_PLATFORM_DATA。
        ];
 
