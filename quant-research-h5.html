@@ -190,7 +190,7 @@
     <h1>量化研究<br><span style="color:var(--mint)">信息库</span></h1>
     <p class="hero-copy">把小红书、知乎以及聚宽等国内量化平台资料整理成可快速查询、持续追加的本地研究台。</p>
     <div class="hero-meta">
-    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-19</strong></span>
+    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-20</strong></span>
       <span class="meta-pill">来源 <strong>小红书 / 知乎 / 聚宽</strong></span>
       <span class="meta-pill">使用方式 <strong>本地打开 · 无需服务器</strong></span>
       <span class="meta-pill">精选保留 <strong id="curatedMeta">—</strong></span>
@@ -260,10 +260,24 @@
     // 平台信息追加到 ADDITIONAL_PLATFORM_DATA；页面会先按来源/标题去重，再按分类和日期排序。
     // 每日维护游标：自动任务必须按连续自然日推进，不能只依赖“前一天”。
     const DAILY_MAINTENANCE_STATE = {
-      lastRunDate: "2026-12-19",
-      lastProcessedThrough: "2026-12-18",
-      lastProcessedRange: "2026-12-18—2026-12-18",
+      lastRunDate: "2026-12-20",
+      lastProcessedThrough: "2026-12-19",
+      lastProcessedRange: "2026-12-19—2026-12-19",
       lastRunStats: {
+        "2026-12-19": {
+          searched: 259,
+          qualified: 4,
+          eliminated: 226,
+          duplicates: 13,
+          riskScreened: 16,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 7, qualified: 0, eliminated: 7, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 12, qualified: 0, eliminated: 12, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 240, qualified: 4, eliminated: 207, duplicates: 13, riskScreened: 16, linkFailed: 0, accessFailures: 0 }
+          }
+        },
         "2026-12-18": {
           searched: 76,
           qualified: 5,
@@ -4016,6 +4030,10 @@
       addPlatformRow("jq-daily-20261218-f381108b", "聚宽", "策略回测代码", "聚宽双子策略：隔离下单账户并减少重复取数", "将月度红利轮动和周度小市值择时放在独立子账户，下单显式传子账户索引并分开策略状态；批量取证券信息、在同一调仓日复用分红数据，空仓跳过分钟止盈扫描。", "B", "jjjbeibei", ["策略回测代码","子账户","批量取数","数据复用","附聚宽回测","克隆数=24"], "应对照改造前后的逐笔信号与成交日志，确保缓存不跨时点；评论说明分档止盈需要分钟频率。", "https://www.joinquant.com/view/community/detail/f381108bfc7348549888b80802123ced", "2026-12-18"),
       addPlatformRow("jq-daily-20261218-2d005620", "聚宽", "有效观点", "ROIC 加入 ROA 模型前，先核对会计口径和增量信息", "以税后经营利润除以权益及有息债务近似 ROIC；在现有 ROA/PB 和 PEG 排名上，先做截面相关性与增量验证，再比较二次筛选、低权重和正交残差排序。", "B", "东哥", ["有效观点","ROIC","因子冗余","财务口径","正交化","克隆数=0"], "经营利润加财务费用并不等同准确 EBIT，须核对利息字段、行业适用性、财报公开时点及样本外贡献。", "https://www.joinquant.com/view/community/detail/2d005620c84d9c1a863e15f5b926bddd", "2026-12-18"),
       addPlatformRow("jq-daily-20261218-814f5fd5", "聚宽", "策略回测代码", "沪深300风格轮动：按期初名单计算各风格收益", "在当期成分中建立八个风格篮子，按期初名单计算每期收益并串接十二期风格动量，结合估值与交易条件排名；组合合并交叉入选股票的权重，并附聚宽策略示例。", "B", "每日策略分享", ["策略回测代码","风格轮动","历史成分","组合权重","附聚宽回测","克隆数=9"], "单风格上限不等于单股上限；核对名单交集、权重集中、已公告财务数据和策略示例与研报是否同口径。", "https://www.joinquant.com/view/community/detail/814f5fd5b6bf6a1f2871865a6e8755dc", "2026-12-18"),
+      addPlatformRow("jq-daily-20261219-39a60abc", "聚宽", "有效观点", "竞争性做市模拟：分开测试报价网格与价值波动", "把双边报价写成由中间价决定交易方向的模型。数值实验一组固定价值波动率、逐步细化报价网格；另一组固定网格、改变价值波动率，用重复报价的长期平均值对照理论价差。", "B", "Ptempo", ["有效观点","市场微观结构","做市模型","数值模拟","报价网格","克隆数=0"], "结论依赖简化的信息结构和非弹性订单，未纳入动态订单簿、库存、费用；多个报价同步变化本身不足以说明合谋。", "https://www.joinquant.com/view/community/detail/39a60abcbd2a34409215cde85e942ba8", "2026-12-19"),
+      addPlatformRow("jq-daily-20261219-8f36a135", "聚宽", "有效观点", "Tick 行情接入：用快照检查增量订阅是否更新", "将推送和主动快照分工：订阅前读快照建立基准，回调只校验时间并轻量入队，计算放到下游；开盘等关键时点再取快照，与最新增量的时间戳和盘口交叉核对。", "B", "量化策略开发", ["有效观点","行情工程","Tick快照","增量订阅","数据新鲜度","克隆数=0"], "不可把日线补值冒充当前 Tick，不假定固定刷新间隔；应核对实际行情权限、接口额度、队列积压与延迟分布。", "https://www.joinquant.com/view/community/detail/8f36a13529b01f7ae9379a3094ce7422", "2026-12-19"),
+      addPlatformRow("jq-daily-20261219-8c270885", "聚宽", "策略回测代码", "用独立模拟账本给子策略打分，再分配组合资金", "让未获资金的子策略也独立记账，用截至上月末的 121 个收盘净值计算对数斜率与拟合优度，每月给排名靠前的子策略分配预算。按账本资产缩放目标持仓，合并同一股票的目标后执行。", "B", "量化逐浪", ["策略回测代码","子策略轮动","模拟账本","净值动量","附聚宽回测","克隆数=3"], "模拟账本资金与实际预算不同，整手约束和成本会改变复制结果；比较固定权重基线，并检查低频策略长期空仓对排名的影响。", "https://www.joinquant.com/view/community/detail/8c2708855d5cfe601795232caae9c2c8", "2026-12-19"),
+      addPlatformRow("jq-daily-20261219-ae09b839", "聚宽", "策略回测代码", "三周期趋势：把趋势位置、价格结构与过热程度分开", "帖子区分快、中、慢参照线及前后窗口高低点，用近 60 日乖离分位惩罚过热，另附沪深300示例。分别记录打分前后的结果、单票上限与风控触发后的未成交持仓。", "B", "每日策略分享", ["策略回测代码","多周期趋势","乖离分位","组合风控","附聚宽回测","克隆数=1"], "研报公开版未披露原轨道全部参数，附件是策略示例而非精确复现；需核对数据时点、成交限制以及重叠回测区间。", "https://www.joinquant.com/view/community/detail/ae09b839e9c9432024d2864034c5077c", "2026-12-19"),
        // 聚宽新增策略条目保留在此数组，后续每日增量追加到 ADDITIONAL_PLATFORM_DATA。
        ];
 
