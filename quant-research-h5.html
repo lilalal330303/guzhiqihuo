@@ -190,7 +190,7 @@
     <h1>量化研究<br><span style="color:var(--mint)">信息库</span></h1>
     <p class="hero-copy">把小红书、知乎以及聚宽等国内量化平台资料整理成可快速查询、持续追加的本地研究台。</p>
     <div class="hero-meta">
-    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-25</strong></span>
+    <span class="meta-pill">数据快照 <strong id="snapshotDate">2026-12-26</strong></span>
       <span class="meta-pill">来源 <strong>小红书 / 知乎 / 聚宽</strong></span>
       <span class="meta-pill">使用方式 <strong>本地打开 · 无需服务器</strong></span>
       <span class="meta-pill">精选保留 <strong id="curatedMeta">—</strong></span>
@@ -260,10 +260,24 @@
     // 平台信息追加到 ADDITIONAL_PLATFORM_DATA；页面会先按来源/标题去重，再按分类和日期排序。
     // 每日维护游标：自动任务必须按连续自然日推进，不能只依赖“前一天”。
     const DAILY_MAINTENANCE_STATE = {
-      lastRunDate: "2026-12-25",
-      lastProcessedThrough: "2026-12-24",
-      lastProcessedRange: "2026-12-24—2026-12-24",
+      lastRunDate: "2026-12-26",
+      lastProcessedThrough: "2026-12-25",
+      lastProcessedRange: "2026-12-25—2026-12-25",
       lastRunStats: {
+        "2026-12-25": {
+          searched: 128,
+          qualified: 5,
+          eliminated: 93,
+          duplicates: 2,
+          riskScreened: 28,
+          linkFailed: 0,
+          accessFailures: 1,
+          byPlatform: {
+            "小红书": { searched: 0, qualified: 0, eliminated: 0, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 1 },
+            "知乎": { searched: 7, qualified: 0, eliminated: 7, duplicates: 0, riskScreened: 0, linkFailed: 0, accessFailures: 0 },
+            "聚宽": { searched: 121, qualified: 5, eliminated: 86, duplicates: 2, riskScreened: 28, linkFailed: 0, accessFailures: 0 }
+          }
+        },
         "2026-12-24": {
           searched: 110,
           qualified: 5,
@@ -4130,6 +4144,11 @@
       addPlatformRow("jq-daily-20261224-ee5160b5", "聚宽", "有效观点", "红利指数对比：用加权重合度识别真实集中度", "对共同成分逐只取两条指数中较小的权重并求和，再对照个股及行业上限、行业分类和分红再投资口径。这样能区分名单重合与资金敞口重合。", "B", "每日策略分享", ["有效观点","红利指数","加权重合度","行业权重","全收益口径","克隆数=0"], "比较应对齐同一观察日、权重与行业分类；不能用当前股息率分组倒推历史可交易收益。", "https://www.joinquant.com/view/community/detail/ee5160b56a50c3baeedc31c03c57625a", "2026-12-24"),
       addPlatformRow("jq-daily-20261224-f509b26b", "聚宽", "策略回测代码", "TPS 换手率改进：比较低分选股与高分排除", "把成交价格信息纳入传统换手率因子，分别检验低分股建组合与高分股作为排除条件。与传统换手率对照，按市值和行业控制暴露，并比较不同窗口、股池和市场阶段的增量。", "B", "tianyu_tian", ["策略回测代码","TPS因子","换手率","负向筛选","附聚宽回测","克隆数=0"], "高分排除目前是待检验假设；应先核对因子构造和生效时点，再以同成本和同股票池评估结果。", "https://www.joinquant.com/view/community/detail/f509b26b1efbf47a5605ccde1fb4dc97", "2026-12-24"),
       addPlatformRow("jq-daily-20261224-15b4a9f3", "聚宽", "策略回测代码", "微盘资金流择时：分钟价方向代理与按月缓存", "以分钟价格方向近似拆分主动买卖，构造微盘近五日净买占成交额，以及相对沪深300的强度变化。将两项平滑并转为历史分位；按月缓存分钟数据，运行时补缺并核查覆盖率。", "B", "KleinSun", ["策略回测代码","微盘择时","资金流代理","分钟数据","增量缓存","附聚宽回测","克隆数=6"], "分钟价格方向并非逐笔主动成交口径，不能视为原研报的精确复现；需分开评估预热、数据缺口和实际成交约束。", "https://www.joinquant.com/view/community/detail/15b4a9f3ab3ef54792ac57da5827ede6", "2026-12-24"),
+      addPlatformRow("jq-daily-20261225-85d87051", "聚宽", "策略回测代码", "固定权重核心仓与独立小市值卫星仓", "把纳指和红利低波 ETF 与小市值股票分成三条腿，只在半年节点将各腿拉回目标权重；股票腿每周在其预算内从历史指数成分中筛选，禁入月份转为货币 ETF，不动核心仓。", "B", "钟情小市值", ["策略回测代码","核心卫星","分层调仓","小市值","附聚宽回测","克隆数=7"], "小市值腿持仓集中，须单独复核月份规则、历史成分、停牌涨跌停、实际成交和多策略资金分配。", "https://www.joinquant.com/view/community/detail/85d87051b6c16ee7a33185a0a1ad2260", "2026-12-25"),
+      addPlatformRow("jq-daily-20261225-f958dd71", "聚宽", "有效观点", "风控规则消融：只检验投票新增的预警", "对单日跌幅、五日均线和五日新低建立联合预警。严格五日新低必然低于该均线，因此把这部分与投票独有信号分开；从次日开盘观察后续走势，并改变跌幅阈值核对重合度。", "B", "Foster1994", ["有效观点","风控消融","信号重合","事件观察","参数敏感性","克隆数=1"], "单股连续预警和重叠观察窗不独立；事件统计不等于持仓策略效果，需另做成交、换手与止损后再入场测试。", "https://www.joinquant.com/view/community/detail/f958dd7169edde166473bff99df36a01", "2026-12-25"),
+      addPlatformRow("jq-daily-20261225-e8d5a7ad", "聚宽", "有效观点", "市场情绪拆分：分开对账两融与主力资金口径", "用指数方向、市场宽度和成交变化描述整体情绪，再分别核对融资净买入、融券净卖出和供应商标注的主力流向。两融净额比较前统一金额单位，不把不同统计对象的流向相加。", "B", "每日策略分享", ["有效观点","市场情绪","融资融券","市场宽度","字段对账","克隆数=0"], "原研报未披露完整评分周期与权重，不应直接复刻分数或将其作为交易依据；先明确披露时间和数据可用性。", "https://www.joinquant.com/view/community/detail/e8d5a7ad4de604ecd070fd7a1a736aff", "2026-12-25"),
+      addPlatformRow("jq-daily-20261225-8d2c28b0", "聚宽", "有效观点", "因子尾部互补：用最差月份的 IC 对照平均表现", "基于滚动历史各期 IC，求非负且和为一的因子权重，使加权 IC 的历史下限尽量高。与等权和 ICIR 加权比较，并用两个低值期替代单一最差期，检查异常月份对权重的影响。", "B", "Ptempo", ["有效观点","因子合成","尾部风险","IC","线性规划","克隆数=0"], "加权 IC 不是合成得分重算后的相关系数，也不是组合收益；需做独立滚动区间、集中度、换手和实际回撤复核。", "https://www.joinquant.com/view/community/detail/8d2c28b07afd134c2c960e36eab6f4a8", "2026-12-25"),
+      addPlatformRow("jq-daily-20261225-1fd57c66", "聚宽", "策略回测代码", "月度红利筛选：公告时点和买卖规则分开", "在沪深300成分中仅取调仓前已公告的分红，按单年和跨年股息率依次缩小候选范围。月初对入选股用 30 日均线过滤买入；卖出则看持仓是否跌出目标排名，而不跟随均线。", "B", "Kkkooo00", ["策略回测代码","红利策略","公告时点","月度调仓","附聚宽回测","克隆数=1"], "持仓可能集中在少数行业，均线不是止损条件；须复核除息口径、开盘可用价格、基准收益与交易摩擦。", "https://www.joinquant.com/view/community/detail/1fd57c66777dcbfd99e3a63e2f2f7aa7", "2026-12-25"),
        // 聚宽新增策略条目保留在此数组，后续每日增量追加到 ADDITIONAL_PLATFORM_DATA。
        ];
 
